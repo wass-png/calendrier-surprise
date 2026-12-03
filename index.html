@@ -6,356 +6,396 @@
 <title>Calendrier surprise 💌</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #fff8fb;
-  font-family: Georgia, serif;
-  color: #5f4b52;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-}
-
-.container {
-  width: 100%;
-  max-width: 650px;
-  background: white;
-  padding: 45px 30px;
-  border-radius: 25px;
-  box-shadow: 0 8px 30px rgba(150, 100, 120, 0.12);
-  text-align: center;
-}
-
-h1, h2 {
-  color: #8c6574;
-  font-weight: normal;
-}
-
-h1 { font-size: 32px; margin-bottom: 10px; }
-h2 { font-size: 26px; margin-bottom: 25px; }
-
-p {
-  line-height: 1.7;
-  font-size: 17px;
-}
-
-.symbol {
-  font-size: 45px;
-  margin-bottom: 15px;
-}
-
-.date {
-  margin-top: 25px;
-  color: #a77c8d;
-  font-size: 15px;
-}
-
-.locked { padding: 20px 0; }
-.surprise { padding: 10px; }
-
-.lettre {
-  text-align: left;
-  margin-top: 25px;
-}
-
-.lettre p { margin-bottom: 18px; }
-
-.boutons {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  align-items: center;
-  margin-top: 30px;
-}
-
-.bouton {
-  display: inline-block;
-  border: none;
-  background: #efd9e2;
-  color: #654d56;
-  padding: 13px 22px;
-  border-radius: 30px;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.bouton:hover {
-  background: #e6c8d4;
-  transform: translateY(-1px);
-}
-
-.code-input {
-  width: 140px;
-  padding: 12px;
-  text-align: center;
-  font-size: 22px;
-  letter-spacing: 8px;
-  border: 1px solid #decbd3;
-  border-radius: 12px;
-  outline: none;
-}
-
-.erreur {
-  color: #b36b7f;
-  margin-top: 15px;
-}
-
-.retour { margin-top: 30px; }
-
-/* JEU DU 3 OCTOBRE */
-
-.quiz-question {
-  font-size: 21px;
-  line-height: 1.5;
-  color: #8c6574;
-  margin: 20px 0 25px;
-}
-
-.quiz-progress {
-  color: #a77c8d;
-  font-size: 14px;
-  margin-bottom: 10px;
-}
-
-.quiz-choix {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  margin-top: 20px;
-}
-
-.choix-personne {
-  width: 100%;
-  border: none;
-  background: #f8e9ef;
-  color: #654d56;
-  padding: 13px 18px;
-  border-radius: 25px;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.choix-personne:hover {
-  background: #efd9e2;
-  transform: translateY(-1px);
-}
-
-.resultats {
-  margin-top: 30px;
-  text-align: left;
-}
-
-.resultat-personne { margin-bottom: 18px; }
-
-.resultat-nom {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-size: 15px;
-}
-
-.barre-fond {
-  width: 100%;
-  height: 18px;
-  background: #f5e8ee;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.barre {
-  height: 100%;
-  background: #d98ca8;
-  border-radius: 20px;
-  transition: width 0.8s ease;
-}
-
-/* RÉSULTAT FINAL */
-
-.grand-resultat {
-  margin-top: 30px;
-  padding: 30px 20px;
-  background: linear-gradient(145deg, #fff9fb, #ffedf4);
-  border: 1px solid #f1d3df;
-  border-radius: 28px;
-  box-shadow: 0 8px 25px rgba(150, 100, 120, 0.12);
-  animation: apparition 0.6s ease;
-}
-
-.grand-resultat h2 {
-  margin: 0 0 12px;
-  font-size: 27px;
-  line-height: 1.4;
-}
-
-.grand-resultat > p {
-  margin: 5px 0 20px;
-  color: #8c6574;
-}
-
-.photo-gagnante {
-  width: 310px;
-  height: 310px;
-  object-fit: cover;
-  display: block;
-  margin: 25px auto 18px;
-  border-radius: 24px;
-  border: 5px solid white;
-  box-shadow: 0 8px 25px rgba(150, 100, 120, 0.22);
-}
-
-.nombre-votes {
-  display: inline-block;
-  background: white;
-  color: #c26587;
-  padding: 9px 18px;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 3px 12px rgba(150, 100, 120, 0.10);
-  margin-bottom: 20px;
-}
-
-.message-personnalise {
-  background: white;
-  border: 1px solid #f1dce4;
-  border-radius: 20px;
-  padding: 20px;
-  margin: 20px auto 30px;
-  max-width: 540px;
-  line-height: 1.7;
-  font-size: 16px;
-  box-shadow: 0 4px 14px rgba(150, 100, 120, 0.08);
-}
-
-.egalite {
-  margin-top: 5px;
-  color: #c26587;
-}
-
-.photos-egalite {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin: 25px 0;
-}
-
-.photo-egalite {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 4px solid white;
-  box-shadow: 0 7px 20px rgba(150, 100, 120, 0.18);
-}
-
-.photos-egalite p {
-  margin-top: 8px;
-  color: #8c6574;
-}
-
-@keyframes apparition {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
+  * {
+    box-sizing: border-box;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-/* LECTEUR APPLE MUSIC */
-
-.apple-music-player {
-  margin: 25px auto;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 18px;
-}
-
-.apple-music-player iframe {
-  display: block;
-  width: 100%;
-  max-width: 660px;
-  height: 450px;
-  border: none;
-  border-radius: 18px;
-}
-
-/* TÉLÉPHONE */
-
-@media (max-width: 600px) {
   body {
-    padding: 12px;
-    align-items: flex-start;
+    margin: 0;
+    min-height: 100vh;
+    background: #fff8fb;
+    font-family: Georgia, serif;
+    color: #5f4b52;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
   }
 
   .container {
-    padding: 30px 15px;
-    border-radius: 22px;
-    margin-top: 10px;
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 45px 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(150, 100, 120, 0.12);
+    text-align: center;
   }
 
-  h1 { font-size: 28px; }
-  h2 { font-size: 23px; }
-  p { font-size: 16px; }
-
-  .quiz-question { font-size: 19px; }
-
-  .grand-resultat {
-    padding: 25px 12px;
-    border-radius: 24px;
+  h1, h2 {
+    color: #8c6574;
+    font-weight: normal;
   }
 
-  .grand-resultat h2 { font-size: 23px; }
-
-  .photo-gagnante {
-    width: 85vw;
-    height: 85vw;
-    max-width: 320px;
-    max-height: 320px;
-    border-radius: 20px;
-    margin: 22px auto 18px;
+  h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
   }
 
-  .nombre-votes {
-    font-size: 15px;
-    padding: 8px 15px;
-  }
-
-  .message-personnalise {
-    padding: 17px;
-    font-size: 16px;
+  h2 {
+    font-size: 26px;
     margin-bottom: 25px;
   }
 
-  .photos-egalite { gap: 12px; }
+  p {
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  .symbol {
+    font-size: 45px;
+    margin-bottom: 15px;
+  }
+
+  .date {
+    margin-top: 25px;
+    color: #a77c8d;
+    font-size: 15px;
+  }
+
+  .locked {
+    padding: 20px 0;
+  }
+
+  .surprise {
+    padding: 10px;
+  }
+
+  .lettre {
+    text-align: left;
+    margin-top: 25px;
+  }
+
+  .lettre p {
+    margin-bottom: 18px;
+  }
+
+  .boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 30px;
+  }
+
+  .bouton {
+    display: inline-block;
+    border: none;
+    background: #efd9e2;
+    color: #654d56;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .bouton:hover {
+    background: #e6c8d4;
+    transform: translateY(-1px);
+  }
+
+  .code-input {
+    width: 140px;
+    padding: 12px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+    border: 1px solid #decbd3;
+    border-radius: 12px;
+    outline: none;
+  }
+
+  .erreur {
+    color: #b36b7f;
+    margin-top: 15px;
+  }
+
+  .retour {
+    margin-top: 30px;
+  }
+
+  /* JEU DU 3 OCTOBRE */
+
+  .quiz-question {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #8c6574;
+    margin: 20px 0 25px;
+  }
+
+  .quiz-progress {
+    color: #a77c8d;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .quiz-choix {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 20px;
+  }
+
+  .choix-personne {
+    width: 100%;
+    border: none;
+    background: #f8e9ef;
+    color: #654d56;
+    padding: 13px 18px;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .choix-personne:hover {
+    background: #efd9e2;
+    transform: translateY(-1px);
+  }
+
+  .resultats {
+    margin-top: 30px;
+    text-align: left;
+  }
+
+  .resultat-personne {
+    margin-bottom: 18px;
+  }
+
+  .resultat-nom {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .barre-fond {
+    width: 100%;
+    height: 18px;
+    background: #f5e8ee;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .barre {
+    height: 100%;
+    background: #d98ca8;
+    border-radius: 20px;
+    transition: width 0.8s ease;
+  }
+
+  /* RÉSULTAT FINAL */
+
+  .grand-resultat {
+    margin-top: 30px;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #fff9fb, #ffedf4);
+    border: 1px solid #f1d3df;
+    border-radius: 28px;
+    box-shadow: 0 8px 25px rgba(150, 100, 120, 0.12);
+    animation: apparition 0.6s ease;
+  }
+
+  .grand-resultat h2 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    line-height: 1.4;
+  }
+
+  .grand-resultat > p {
+    margin: 5px 0 20px;
+    color: #8c6574;
+  }
+
+  .photo-gagnante {
+    width: 310px;
+    height: 310px;
+    object-fit: cover;
+    display: block;
+    margin: 25px auto 18px;
+    border-radius: 24px;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(150, 100, 120, 0.22);
+  }
+
+  .nombre-votes {
+    display: inline-block;
+    background: white;
+    color: #c26587;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(150, 100, 120, 0.10);
+    margin-bottom: 20px;
+  }
+
+  .message-personnalise {
+    background: white;
+    border: 1px solid #f1dce4;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto 30px;
+    max-width: 540px;
+    line-height: 1.7;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(150, 100, 120, 0.08);
+  }
+
+  .egalite {
+    margin-top: 5px;
+    color: #c26587;
+  }
+
+  .photos-egalite {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+  }
 
   .photo-egalite {
-    width: 42vw;
-    height: 42vw;
-    max-width: 180px;
-    max-height: 180px;
-    border-radius: 18px;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid white;
+    box-shadow: 0 7px 20px rgba(150, 100, 120, 0.18);
   }
 
-  .resultats { margin-top: 25px; }
+  .photos-egalite p {
+    margin-top: 8px;
+    color: #8c6574;
+  }
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* TÉLÉPHONE */
+
+  @media (max-width: 600px) {
+    body {
+      padding: 12px;
+      align-items: flex-start;
+    }
+
+    .container {
+      padding: 30px 15px;
+      border-radius: 22px;
+      margin-top: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 23px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+
+    .quiz-question {
+      font-size: 19px;
+    }
+
+    .grand-resultat {
+      padding: 25px 12px;
+      border-radius: 24px;
+    }
+
+    .grand-resultat h2 {
+      font-size: 23px;
+    }
+
+    .photo-gagnante {
+      width: 85vw;
+      height: 85vw;
+      max-width: 320px;
+      max-height: 320px;
+      border-radius: 20px;
+      margin: 22px auto 18px;
+    }
+
+    .nombre-votes {
+      font-size: 15px;
+      padding: 8px 15px;
+    }
+
+    .message-personnalise {
+      padding: 17px;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .photos-egalite {
+      gap: 12px;
+    }
+
+    .photo-egalite {
+      width: 42vw;
+      height: 42vw;
+      max-width: 180px;
+      max-height: 180px;
+      border-radius: 18px;
+    }
+
+    .resultats {
+      margin-top: 25px;
+    }
+  }
+
+  /* LECTEUR APPLE MUSIC */
+
+  .apple-music-player {
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    border-radius: 18px;
+    overflow: hidden;
+  }
 
   .apple-music-player iframe {
+    display: block;
+    width: 100%;
     height: 450px;
+    border: 0;
+    background: transparent;
   }
-}
+
+  @media (max-width: 600px) {
+    .apple-music-player iframe {
+      height: 450px;
+    }
+  }
+
 </style>
 </head>
 
@@ -446,13 +486,14 @@ const surprises = {
     titre: "Une playlist rien que pour toi 💌",
     contenu: `
       <p>
-        Bon… cette surprise arrive avec un petit peu de retard haha.
+        On avait envie de te préparer une petite surprise,
+        alors on t'a concocté une playlist rien que pour toi !
       </p>
 
       <p>
-        Mais je ne pouvais pas ne pas te faire une playlist.
-        Alors voici quelques chansons que j'avais envie de partager avec toi,
-        à écouter quand tu veux, où tu veux. 💗
+        On a rassemblé quelques chansons qu'on avait envie
+        de partager avec toi. À écouter quand tu veux,
+        où tu veux, et surtout à garder précieusement. 💗
       </p>
 
       <div class="apple-music-player">
@@ -464,7 +505,7 @@ const surprises = {
       </div>
 
       <p>
-        J'espère qu'elle te plaira !
+        On espère qu'elle te plaira !
       </p>
 
       <a
@@ -477,7 +518,7 @@ const surprises = {
       </a>
 
       <p style="font-size:14px; margin-top:25px;">
-        Avec amour, Wassila 💌
+        Avec tout notre amour 💌
       </p>
     `
   },
@@ -682,8 +723,15 @@ if (!numero || !surprises[numero]) {
 
   const maintenant = new Date();
 
+
+  /*
+    MODE TEST TEMPORAIRE :
+    La surprise n°2 est débloquée même avant le 3 octobre.
+  */
+
   const surpriseEnModeTest =
     numero === "2";
+
 
   if (maintenant < dateOuverture && !surpriseEnModeTest) {
 
@@ -1094,7 +1142,9 @@ function afficherResultats() {
       </div>
 
       <p style="margin-top:35px;">
-        A bientot
+        A bientot  
+
+
       </p>
 
     </div>
